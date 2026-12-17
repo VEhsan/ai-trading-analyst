@@ -1,69 +1,205 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
-<title>AI Trading Analyst</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>AI Trading Analyst — نسخه ۵</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #0b101b;
+      --panel: #121a2b;
+      --panel-2: #18233a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #24324d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; }
+    .brand small { color: var(--muted); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(18, 26, 43, 0.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn.primary { background: #0284c7; border-color: #0ea5e9; font-weight: bold; }
+    .btn.danger { background: #7f1d1d; border-color: var(--danger); }
+    main { max-width: 1240px; margin: 0 auto; padding: 16px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi span { display: block; color: var(--muted); font-size: 0.8rem; }
+    .kpi strong { font-size: 1.05rem; }
+    .status-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .badge.ok { border-color: var(--ok); color: #6ee7b7; }
+    .badge.warn { border-color: var(--warn); color: #fcd34d; }
+    .badge.neutral { border-color: var(--muted); color: var(--muted); }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card.executable { border-color: var(--ok); }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      background: var(--panel-2);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin: 10px 0;
+    }
+    .meta-grid span { color: var(--muted); display: block; font-size: 0.75rem; }
+    .sub-details { font-size: 0.83rem; color: var(--muted); display: grid; gap: 4px; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .ok-txt { color: #34d399; }
+    .danger-txt { color: #f87171; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .alerts-box { margin-bottom: 16px; }
+    .alert-item {
+      background: var(--panel);
+      border-right: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+    input, select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 6px;
+    }
+    .form-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .test-list { margin-top: 10px; display: grid; gap: 6px; }
+    .test-row { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 6px; background: var(--panel-2); font-size: 0.82rem; }
+    .test-row.pass { border-right: 3px solid var(--ok); }
+    .test-row.fail { border-right: 3px solid var(--danger); }
+  </style>
 </head>
 <body>
-<header><div><div class="eyebrow">PERSONAL MARKET INTELLIGENCE</div><h1>AI Trading Analyst</h1><p>تحلیل ترکیبی تکنیکال، خبرهای کلان، تقویم اقتصادی و مدیریت سفارش‌ها</p></div><span id="net" class="pill muted">آماده</span></header>
-<main>
-<section class="stats">
- <article><small>موجودی مرجع</small><strong>145 <em>USDT</em></strong></article>
- <article><small>ریسک پایه</small><strong>0.725 <em>USDT</em></strong></article>
- <article><small>ریسک باز مجاز</small><strong>2.90 <em>USDT</em></strong></article>
- <article><small>موقعیت هم‌زمان</small><strong>1 <em>در شروع</em></strong></article>
-</section>
-<section class="panel hero">
- <div><span class="eyebrow">ON-DEMAND SCAN</span><h2>تحلیل جامع بازار</h2><p>با فشردن دکمه، خبرها و تقویم اقتصادی تازه‌سازی می‌شوند و سپس در کنار نمودارها بر سوگیری نهایی اثر می‌گذارند.</p></div>
- <button id="scan" class="primary">⌕ شروع تحلیل جامع بازار</button>
- <div id="scanStatus" class="status">هنوز تحلیلی اجرا نشده است.</div>
-</section>
-<section class="panel">
- <div class="sectionhead"><div><h2>بازارها</h2><p>قیمت زنده فقط برای نمادهایی که منبع عمومی قابل دسترس دارند.</p></div><button id="refresh" class="secondary">به‌روزرسانی قیمت</button></div>
- <div class="chips" id="markets"></div>
- <div class="tablewrap"><table><thead><tr><th>نماد</th><th>قیمت مرجع</th><th>تغییر ۲۴ساعته</th><th>وضعیت داده</th></tr></thead><tbody id="prices"><tr><td colspan="4">برای دریافت داده، تحلیل را اجرا کنید.</td></tr></tbody></table></div>
-</section>
-<section class="panel">
- <div class="sectionhead"><div><h2>نتیجه تحلیل و کندل‌خوانی</h2><p>ساختار بازار، الگوهای کندلی، مومنتوم و سطوح</p></div><span class="pill muted" id="analysisTime">—</span></div>
- <div id="signals" class="signalgrid"><div class="empty">هنوز گزارشی وجود ندارد.</div></div>
-</section>
-<section class="panel">
- <div class="sectionhead"><div><h2>دفتر سفارش‌های پیشنهادی</h2><p>ثبت دستی سفارش‌ها؛ بدون اتصال یا ارسال سفارش به LBank</p></div><button id="export" class="secondary">خروجی پشتیبان</button></div>
- <form id="orderForm" class="formgrid">
-  <label>نماد<input id="symbol" placeholder="BTCUSDT" required></label>
-  <label>نوع بازار<select id="marketType"><option>Spot</option><option>Futures</option></select></label>
-  <label>جهت<select id="side"><option>BUY</option><option>SELL</option></select></label>
-  <label>قیمت ورود<input id="entry" type="number" step="any" required></label>
-  <label>حد ضرر<input id="stop" type="number" step="any" required></label>
-  <label>هدف اول<input id="target" type="number" step="any" required></label>
-  <label>حجم/تعداد واحد (اختیاری)<input id="quantity" type="number" step="any" min="0" placeholder="برای محاسبه دقیق R"></label>
-  <label>وضعیت<select id="orderStatus"><option>در انتظار</option><option>باز</option><option>لغو شده</option><option>بسته شده</option></select></label>
-  <button class="primary" type="submit">ذخیره سفارش پیشنهادی</button>
- </form>
- <div id="orders" class="orders"><div class="empty">سفارشی ثبت نشده است.</div></div>
-</section>
-<section class="panel">
- <div class="sectionhead"><div><h2>اخبار اقتصاد کلان و ژئوپلیتیک</h2><p>فدرال رزرو، تورم، اشتغال، دلار، نفت، فلزات و ریسک‌های ژئوپلیتیک</p></div><button id="newsRefresh" class="secondary">دریافت خبرها</button></div>
- <div class="notice">در اسکن جامع، خبرهای مرتبط و تازه و رویدادهای تقویم اقتصادی وارد تعدیل سوگیری تکنیکال می‌شوند. تحلیل فعلاً قاعده‌محور است، نه مدل زبانی هوش مصنوعی؛ در صورت خبر متناقض یا رویداد مهم نزدیک، سیستم می‌تواند سوگیری را خنثی و تصمیم را WAIT نگه دارد.</div>
- <div id="newsStatus" class="status">خبرها هنوز واکشی نشده‌اند.</div>
- <div id="news" class="orders"><div class="empty">برای دریافت آخرین تیترها دکمه دریافت خبرها را بزنید.</div></div>
- <div class="subhead"><h3>تقویم اقتصادی ساختاریافته</h3><button id="calendarRefresh" class="secondary">دریافت تقویم هفته</button></div>
- <div class="notice">منبع تقویم: فید عمومی Forex Factory (در صورت دسترسی). ساعت‌ها به وقت تهران تبدیل می‌شوند. رویدادهای نزدیک می‌توانند ورود را متوقف کنند؛ پس از انتشار نیز مقدار واقعی با پیش‌بینی مقایسه می‌شود. داده‌های قدیمی‌تر از ۲۴ ساعت در تصمیم بنیادی استفاده نمی‌شوند.</div>
- <div id="calendarStatus" class="status">تقویم هنوز دریافت نشده است.</div>
- <div class="tablewrap"><table><thead><tr><th>زمان تهران</th><th>کشور</th><th>رویداد</th><th>اهمیت</th><th>قبلی</th><th>پیش‌بینی</th><th>واقعی</th></tr></thead><tbody id="calendarRows"><tr><td colspan="7">برای دریافت تقویم، دکمه را بزنید.</td></tr></tbody></table></div>
-</section>
-<section class="panel">
- <div class="sectionhead"><div><h2>کارنامه معاملات و امتیازدهی تاریخی</h2><p>نتایج را پس از بسته‌شدن هر معامله ثبت کن؛ آمار از معاملات ثبت‌شده همین مرورگر محاسبه می‌شود.</p></div></div>
- <div id="performance" class="stats perfstats"><article><small>تعداد معاملات بسته</small><strong id="perfCount">0</strong></article><article><small>درصد برد</small><strong id="perfWin">—</strong></article><article><small>سود/زیان ثبت‌شده</small><strong id="perfPnl">0</strong></article><article><small>میانگین R</small><strong id="perfR">—</strong></article></div>
- <div id="performanceBreakdown" class="orders"><div class="empty">پس از ثبت نتایج معاملات، کارنامه اینجا نمایش داده می‌شود.</div></div>
-</section>
-<section class="panel">
- <h2>قوانین تحلیلگر</h2>
- <ul class="rules"><li>تایم‌فریم‌ها: 15m، 1h، 4h و 1d؛ در MVP داده کندلی 1h و 4h برای BTC/ETH از Binance عمومی واکشی می‌شود.</li><li>حداکثر یک موقعیت هم‌زمان در شروع؛ ریسک پایه 0.5٪ و سقف هر معامله 1٪.</li><li>مجموع ریسک باز حداکثر 2٪ موجودی مرجع.</li><li>اهرم 1؛ سفارش‌ها فقط پیشنهاد هستند و باید دستی در LBank ثبت شوند.</li><li>اگر داده ناقص، کهنه یا نامعتبر باشد، نتیجه WAIT است؛ داده بنیادی تازه‌نبودن صریحاً گزارش می‌شود.</li><li>رویداد مهم مرتبط در دو ساعت آینده یا تعارض معنادار خبر و تکنیکال، سوگیری را خنثی می‌کند؛ سیگنال اجرایی این نسخه همچنان WAIT است.</li></ul>
-</section>
-</main>
-<footer>نسخه آزمایشی محلی • تصمیم نهایی و ثبت سفارش با کاربر است.</footer>
-<script src="app.js"></script>
-</body></html>
+  <header>
+    <div class="brand">
+      <h1>AI Trading Analyst — نسخه ۵</h1>
+      <small>تحلیل چندتایم‌فریمی، اخبار کلان، تقویم اقتصادی و مدیریت ریسک (ثبت دستی در LBank)</small>
+    </div>
+    <button class="btn" id="btn-dashboard">داشبورد اصلی</button>
+  </header>
+
+  <nav class="toolbar">
+    <button class="btn primary" id="btn-scan-all">SCAN ALL MARKETS</button>
+    <button class="btn" id="btn-scan-crypto">SCAN CRYPTO</button>
+    <button class="btn" id="btn-scan-commodities">SCAN COMMODITIES</button>
+    <button class="btn" id="btn-scan-news">SCAN NEWS</button>
+    <button class="btn" id="btn-calendar">ECONOMIC CALENDAR</button>
+    <button class="btn" id="btn-open-positions">OPEN POSITIONS</button>
+    <button class="btn" id="btn-order-tracker">ORDER TRACKER</button>
+    <button class="btn" id="btn-trade-history">TRADE HISTORY</button>
+    <button class="btn" id="btn-risk-mgmt">RISK MANAGEMENT</button>
+    <button class="btn" id="btn-settings">SETTINGS</button>
+  </nav>
+
+  <main>
+    <section class="kpi-grid">
+      <div class="kpi"><span>موجودی حساب</span><strong id="kpi-balance">145.00 USDT</strong></div>
+      <div class="kpi"><span>ریسک آزاد</span><strong id="kpi-free-risk">2.900 USDT</strong></div>
+      <div class="kpi"><span>ریسک معاملات باز</span><strong id="kpi-open-risk">0.000 / 2.90 USDT</strong></div>
+      <div class="kpi"><span>سیگنال‌های اجرایی فعال</span><strong id="kpi-exec-signals">0</strong></div>
+      <div class="kpi"><span>بهترین فرصت معاملاتی</span><strong id="kpi-best-opp">در انتظار اسکن</strong></div>
+    </section>
+
+    <section class="status-bar">
+      <div>آخرین اسکن (تهران): <strong id="status-last-scan">هنوز اسکن نشده</strong></div>
+      <div id="status-sources"></div>
+    </section>
+
+    <section class="alerts-box" id="alerts-box"></section>
+
+    <div id="tab-content"></div>
+  </main>
+
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>

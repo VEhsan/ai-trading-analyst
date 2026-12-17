@@ -1,11 +1,21 @@
 {
-  "name": "AI Trading Analyst",
-  "short_name": "Trading AI",
-  "start_url": "./",
+  "name": "AI Trading Analyst v5",
+  "short_name": "TradingAnalyst v5",
+  "description": "دستیار تحلیل تکنیکال، اخبار کلان، تقویم اقتصادی و مدیریت ریسک (نسخه ۵)",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "lang": "fa",
+  "orientation": "portrait-primary",
+  "background_color": "#0b101b",
+  "theme_color": "#0f172a",
   "dir": "rtl",
-  "icons": []
+  "lang": "fa",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230f172a'/%3E%3Cpath d='M36 128 L76 88 L108 112 L156 56' stroke='%2310b981' stroke-width='12' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='156' cy='56' r='10' fill='%2338bdf8'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
