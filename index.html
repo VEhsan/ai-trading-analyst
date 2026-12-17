@@ -7,7 +7,7 @@
 <title>AI Trading Analyst</title>
 </head>
 <body>
-<header><div><div class="eyebrow">PERSONAL MARKET INTELLIGENCE</div><h1>AI Trading Analyst</h1><p>تحلیل تکنیکال، کندل‌خوانی و مدیریت سفارش‌ها</p></div><span id="net" class="pill muted">آماده</span></header>
+<header><div><div class="eyebrow">PERSONAL MARKET INTELLIGENCE</div><h1>AI Trading Analyst</h1><p>تحلیل ترکیبی تکنیکال، خبرهای کلان، تقویم اقتصادی و مدیریت سفارش‌ها</p></div><span id="net" class="pill muted">آماده</span></header>
 <main>
 <section class="stats">
  <article><small>موجودی مرجع</small><strong>145 <em>USDT</em></strong></article>
@@ -16,7 +16,7 @@
  <article><small>موقعیت هم‌زمان</small><strong>1 <em>در شروع</em></strong></article>
 </section>
 <section class="panel hero">
- <div><span class="eyebrow">ON-DEMAND SCAN</span><h2>تحلیل جامع بازار</h2><p>با فشردن دکمه، داده‌های قابل دریافت واکشی و تحلیل می‌شوند.</p></div>
+ <div><span class="eyebrow">ON-DEMAND SCAN</span><h2>تحلیل جامع بازار</h2><p>با فشردن دکمه، خبرها و تقویم اقتصادی تازه‌سازی می‌شوند و سپس در کنار نمودارها بر سوگیری نهایی اثر می‌گذارند.</p></div>
  <button id="scan" class="primary">⌕ شروع تحلیل جامع بازار</button>
  <div id="scanStatus" class="status">هنوز تحلیلی اجرا نشده است.</div>
 </section>
@@ -46,11 +46,11 @@
 </section>
 <section class="panel">
  <div class="sectionhead"><div><h2>اخبار اقتصاد کلان و ژئوپلیتیک</h2><p>فدرال رزرو، تورم، اشتغال، دلار، نفت، فلزات و ریسک‌های ژئوپلیتیک</p></div><button id="newsRefresh" class="secondary">دریافت خبرها</button></div>
- <div class="notice">تحلیل اثر خبر در این نسخه با قواعد شفاف کلیدواژه‌ای انجام می‌شود، نه با مدل هوش مصنوعی متصل به اینترنت. اثرها سناریویی و احتمالی‌اند؛ منبع و زمان انتشار را بررسی کنید.</div>
+ <div class="notice">در اسکن جامع، خبرهای مرتبط و تازه و رویدادهای تقویم اقتصادی وارد تعدیل سوگیری تکنیکال می‌شوند. تحلیل فعلاً قاعده‌محور است، نه مدل زبانی هوش مصنوعی؛ در صورت خبر متناقض یا رویداد مهم نزدیک، سیستم می‌تواند سوگیری را خنثی و تصمیم را WAIT نگه دارد.</div>
  <div id="newsStatus" class="status">خبرها هنوز واکشی نشده‌اند.</div>
  <div id="news" class="orders"><div class="empty">برای دریافت آخرین تیترها دکمه دریافت خبرها را بزنید.</div></div>
  <div class="subhead"><h3>تقویم اقتصادی ساختاریافته</h3><button id="calendarRefresh" class="secondary">دریافت تقویم هفته</button></div>
- <div class="notice">منبع تقویم: فید عمومی Forex Factory (در صورت دسترسی). ساعت‌ها به وقت تهران تبدیل می‌شوند. رویدادهای بدون زمان معتبر یا داده منتشرشده، حدس زده نمی‌شوند.</div>
+ <div class="notice">منبع تقویم: فید عمومی Forex Factory (در صورت دسترسی). ساعت‌ها به وقت تهران تبدیل می‌شوند. رویدادهای نزدیک می‌توانند ورود را متوقف کنند؛ پس از انتشار نیز مقدار واقعی با پیش‌بینی مقایسه می‌شود. داده‌های قدیمی‌تر از ۲۴ ساعت در تصمیم بنیادی استفاده نمی‌شوند.</div>
  <div id="calendarStatus" class="status">تقویم هنوز دریافت نشده است.</div>
  <div class="tablewrap"><table><thead><tr><th>زمان تهران</th><th>کشور</th><th>رویداد</th><th>اهمیت</th><th>قبلی</th><th>پیش‌بینی</th><th>واقعی</th></tr></thead><tbody id="calendarRows"><tr><td colspan="7">برای دریافت تقویم، دکمه را بزنید.</td></tr></tbody></table></div>
 </section>
@@ -61,7 +61,7 @@
 </section>
 <section class="panel">
  <h2>قوانین تحلیلگر</h2>
- <ul class="rules"><li>تایم‌فریم‌ها: 15m، 1h، 4h و 1d؛ در MVP داده کندلی 1h و 4h برای BTC/ETH از Binance عمومی واکشی می‌شود.</li><li>حداکثر یک موقعیت هم‌زمان در شروع؛ ریسک پایه 0.5٪ و سقف هر معامله 1٪.</li><li>مجموع ریسک باز حداکثر 2٪ موجودی مرجع.</li><li>اهرم 1؛ سفارش‌ها فقط پیشنهاد هستند و باید دستی در LBank ثبت شوند.</li><li>اگر داده ناقص، کهنه یا نامعتبر باشد، نتیجه WAIT است.</li></ul>
+ <ul class="rules"><li>تایم‌فریم‌ها: 15m، 1h، 4h و 1d؛ در MVP داده کندلی 1h و 4h برای BTC/ETH از Binance عمومی واکشی می‌شود.</li><li>حداکثر یک موقعیت هم‌زمان در شروع؛ ریسک پایه 0.5٪ و سقف هر معامله 1٪.</li><li>مجموع ریسک باز حداکثر 2٪ موجودی مرجع.</li><li>اهرم 1؛ سفارش‌ها فقط پیشنهاد هستند و باید دستی در LBank ثبت شوند.</li><li>اگر داده ناقص، کهنه یا نامعتبر باشد، نتیجه WAIT است؛ داده بنیادی تازه‌نبودن صریحاً گزارش می‌شود.</li><li>رویداد مهم مرتبط در دو ساعت آینده یا تعارض معنادار خبر و تکنیکال، سوگیری را خنثی می‌کند؛ سیگنال اجرایی این نسخه همچنان WAIT است.</li></ul>
 </section>
 </main>
 <footer>نسخه آزمایشی محلی • تصمیم نهایی و ثبت سفارش با کاربر است.</footer>
