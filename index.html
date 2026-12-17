@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#090e1a" />
   <title>AI Trading Analyst — نسخه ۵</title>
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./src/ui/style.css" />
   <style>
     :root {
-      --bg: #0b101b;
-      --panel: #121a2b;
-      --panel-2: #18233a;
-      --text: #f1f5f9;
+      --bg: #090e1a;
+      --surface: #111827;
+      --surface-2: #172033;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #10b981;
+      --accent: #0ea5e9;
+      --buy: #10b981;
+      --sell: #f43f5e;
       --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: #24324d;
+      --border: #1e293b;
     }
     * { box-sizing: border-box; }
     body {
@@ -25,177 +26,174 @@
       font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    header {
-      background: var(--panel);
+    .topbar {
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .brand h1 { margin: 0; font-size: 1.15rem; }
-    .brand small { color: var(--muted); }
-    .toolbar {
+    .title-group h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .title-group small { color: var(--muted); font-size: 0.82rem; }
+    .nav-clean {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 12px 16px;
-      background: rgba(18, 26, 43, 0.7);
-      border-bottom: 1px solid var(--border);
     }
     .btn {
-      background: var(--panel-2);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
       cursor: pointer;
       font-size: 0.85rem;
+      transition: all 0.15s ease;
     }
-    .btn.primary { background: #0284c7; border-color: #0ea5e9; font-weight: bold; }
-    .btn.danger { background: #7f1d1d; border-color: var(--danger); }
-    main { max-width: 1240px; margin: 0 auto; padding: 16px; }
-    .kpi-grid {
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+    .btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+    .summary-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
-    .kpi {
-      background: var(--panel);
+    .stat-box {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 12px 14px;
     }
-    .kpi span { display: block; color: var(--muted); font-size: 0.8rem; }
-    .kpi strong { font-size: 1.05rem; }
-    .status-bar {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 16px;
+    .stat-box span { display: block; color: var(--muted); font-size: 0.78rem; margin-bottom: 4px; }
+    .stat-box strong { font-size: 1rem; }
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px;
-    }
-    .badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: var(--panel-2);
+      padding: 10px 14px;
+      border-radius: 12px;
     }
-    .badge.ok { border-color: var(--ok); color: #6ee7b7; }
-    .badge.warn { border-color: var(--warn); color: #fcd34d; }
-    .badge.neutral { border-color: var(--muted); color: var(--muted); }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 14px;
     }
     .card {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .card.executable { border-color: var(--ok); }
-    .card-head {
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
     }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-      background: var(--panel-2);
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      margin: 10px 0;
+    .verdict {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
-    .meta-grid span { color: var(--muted); display: block; font-size: 0.75rem; }
-    .sub-details { font-size: 0.83rem; color: var(--muted); display: grid; gap: 4px; }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .ok-txt { color: #34d399; }
-    .danger-txt { color: #f87171; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
-    .alerts-box { margin-bottom: 16px; }
-    .alert-item {
-      background: var(--panel);
+    .verdict.buy { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .verdict.sell { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .conclusion-banner {
+      background: var(--surface-2);
       border-right: 3px solid var(--accent);
       padding: 8px 12px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      font-size: 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
     }
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+    .levels-grid span { color: var(--muted); font-size: 0.75rem; display: block; }
+    .analysis-notes { font-size: 0.8rem; color: var(--muted); display: grid; gap: 4px; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
-    .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+    .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); }
     input, select {
-      background: var(--panel-2);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px;
-      border-radius: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
     }
-    .form-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .test-list { margin-top: 10px; display: grid; gap: 6px; }
-    .test-row { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 6px; background: var(--panel-2); font-size: 0.82rem; }
-    .test-row.pass { border-right: 3px solid var(--ok); }
-    .test-row.fail { border-right: 3px solid var(--danger); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
+  <header class="topbar">
+    <div class="title-group">
       <h1>AI Trading Analyst — نسخه ۵</h1>
-      <small>تحلیل چندتایم‌فریمی، اخبار کلان، تقویم اقتصادی و مدیریت ریسک (ثبت دستی در LBank)</small>
+      <small id="status-subtitle">تحلیل چندتایم‌فریمی، اخبار، تقویم و بازارهای رمزارز، جهانی و طلای ایران</small>
     </div>
-    <button class="btn" id="btn-dashboard">داشبورد اصلی</button>
+    <nav class="nav-clean">
+      <button class="btn primary" id="btn-run-scan">اجرای تحلیل جامع</button>
+      <button class="btn active" id="nav-signals">نتیجه تحلیل‌ها</button>
+      <button class="btn" id="nav-macro">اخبار و تقویم</button>
+      <button class="btn" id="nav-orders">سفارش‌ها</button>
+      <button class="btn" id="nav-report">کارنامه و تست</button>
+      <button class="btn" id="nav-settings">تنظیمات</button>
+    </nav>
   </header>
 
-  <nav class="toolbar">
-    <button class="btn primary" id="btn-scan-all">SCAN ALL MARKETS</button>
-    <button class="btn" id="btn-scan-crypto">SCAN CRYPTO</button>
-    <button class="btn" id="btn-scan-commodities">SCAN COMMODITIES</button>
-    <button class="btn" id="btn-scan-news">SCAN NEWS</button>
-    <button class="btn" id="btn-calendar">ECONOMIC CALENDAR</button>
-    <button class="btn" id="btn-open-positions">OPEN POSITIONS</button>
-    <button class="btn" id="btn-order-tracker">ORDER TRACKER</button>
-    <button class="btn" id="btn-trade-history">TRADE HISTORY</button>
-    <button class="btn" id="btn-risk-mgmt">RISK MANAGEMENT</button>
-    <button class="btn" id="btn-settings">SETTINGS</button>
-  </nav>
-
   <main>
-    <section class="kpi-grid">
-      <div class="kpi"><span>موجودی حساب</span><strong id="kpi-balance">145.00 USDT</strong></div>
-      <div class="kpi"><span>ریسک آزاد</span><strong id="kpi-free-risk">2.900 USDT</strong></div>
-      <div class="kpi"><span>ریسک معاملات باز</span><strong id="kpi-open-risk">0.000 / 2.90 USDT</strong></div>
-      <div class="kpi"><span>سیگنال‌های اجرایی فعال</span><strong id="kpi-exec-signals">0</strong></div>
-      <div class="kpi"><span>بهترین فرصت معاملاتی</span><strong id="kpi-best-opp">در انتظار اسکن</strong></div>
+    <section class="summary-strip">
+      <div class="stat-box"><span>موجودی حساب</span><strong id="kpi-balance">145.00 USDT</strong></div>
+      <div class="stat-box"><span>ریسک مجاز</span><strong id="kpi-free-risk">2.900 USDT</strong></div>
+      <div class="stat-box"><span>تعداد تحلیل فعال</span><strong id="kpi-exec-signals">0</strong></div>
+      <div class="stat-box"><span>آخرین تحلیل (تهران)</span><strong id="status-last-scan">هنوز اجرا نشده</strong></div>
     </section>
 
-    <section class="status-bar">
-      <div>آخرین اسکن (تهران): <strong id="status-last-scan">هنوز اسکن نشده</strong></div>
-      <div id="status-sources"></div>
+    <section class="filter-row">
+      <div class="filter-pills">
+        <button class="btn active" data-filter="ALL">همه دارایی‌ها</button>
+        <button class="btn" data-filter="crypto">رمزارزها</button>
+        <button class="btn" data-filter="commodities">جهانی (TradingView)</button>
+        <button class="btn" data-filter="iran">طلا و بازار ایران</button>
+      </div>
+      <div class="muted" id="status-sources">منابع: LBank، TradingView و فیدهای طلا/ارز ایران</div>
     </section>
-
-    <section class="alerts-box" id="alerts-box"></section>
 
     <div id="tab-content"></div>
   </main>

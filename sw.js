@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-trading-analyst-v5-cache-v1';
+const CACHE_NAME = 'ai-trading-analyst-v5-clean-cache-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const ASSETS = [
   './src/engines/scanner.js',
   './src/engines/backtest_report.js',
   './src/ui/app.js',
+  './src/ui/style.css',
   './src/tests/test_suite.js'
 ];
 
