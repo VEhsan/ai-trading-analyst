@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>AI Trading Analyst</title>
+</head>
+<body>
+<header><div><div class="eyebrow">PERSONAL MARKET INTELLIGENCE</div><h1>AI Trading Analyst</h1><p>تحلیل تکنیکال، کندل‌خوانی و مدیریت سفارش‌ها</p></div><span id="net" class="pill muted">آماده</span></header>
+<main>
+<section class="stats">
+ <article><small>موجودی مرجع</small><strong>145 <em>USDT</em></strong></article>
+ <article><small>ریسک پایه</small><strong>0.725 <em>USDT</em></strong></article>
+ <article><small>ریسک باز مجاز</small><strong>2.90 <em>USDT</em></strong></article>
+ <article><small>موقعیت هم‌زمان</small><strong>1 <em>در شروع</em></strong></article>
+</section>
+<section class="panel hero">
+ <div><span class="eyebrow">ON-DEMAND SCAN</span><h2>تحلیل جامع بازار</h2><p>با فشردن دکمه، داده‌های قابل دریافت واکشی و تحلیل می‌شوند.</p></div>
+ <button id="scan" class="primary">⌕ شروع تحلیل جامع بازار</button>
+ <div id="scanStatus" class="status">هنوز تحلیلی اجرا نشده است.</div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><h2>بازارها</h2><p>قیمت زنده فقط برای نمادهایی که منبع عمومی قابل دسترس دارند.</p></div><button id="refresh" class="secondary">به‌روزرسانی قیمت</button></div>
+ <div class="chips" id="markets"></div>
+ <div class="tablewrap"><table><thead><tr><th>نماد</th><th>قیمت مرجع</th><th>تغییر ۲۴ساعته</th><th>وضعیت داده</th></tr></thead><tbody id="prices"><tr><td colspan="4">برای دریافت داده، تحلیل را اجرا کنید.</td></tr></tbody></table></div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><h2>نتیجه تحلیل و کندل‌خوانی</h2><p>ساختار بازار، الگوهای کندلی، مومنتوم و سطوح</p></div><span class="pill muted" id="analysisTime">—</span></div>
+ <div id="signals" class="signalgrid"><div class="empty">هنوز گزارشی وجود ندارد.</div></div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><h2>دفتر سفارش‌های پیشنهادی</h2><p>ثبت دستی سفارش‌ها؛ بدون اتصال یا ارسال سفارش به LBank</p></div><button id="export" class="secondary">خروجی پشتیبان</button></div>
+ <form id="orderForm" class="formgrid">
+  <label>نماد<input id="symbol" placeholder="BTCUSDT" required></label>
+  <label>نوع بازار<select id="marketType"><option>Spot</option><option>Futures</option></select></label>
+  <label>جهت<select id="side"><option>BUY</option><option>SELL</option></select></label>
+  <label>قیمت ورود<input id="entry" type="number" step="any" required></label>
+  <label>حد ضرر<input id="stop" type="number" step="any" required></label>
+  <label>هدف اول<input id="target" type="number" step="any" required></label>
+  <label>حجم/تعداد واحد (اختیاری)<input id="quantity" type="number" step="any" min="0" placeholder="برای محاسبه دقیق R"></label>
+  <label>وضعیت<select id="orderStatus"><option>در انتظار</option><option>باز</option><option>لغو شده</option><option>بسته شده</option></select></label>
+  <button class="primary" type="submit">ذخیره سفارش پیشنهادی</button>
+ </form>
+ <div id="orders" class="orders"><div class="empty">سفارشی ثبت نشده است.</div></div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><h2>اخبار اقتصاد کلان و ژئوپلیتیک</h2><p>فدرال رزرو، تورم، اشتغال، دلار، نفت، فلزات و ریسک‌های ژئوپلیتیک</p></div><button id="newsRefresh" class="secondary">دریافت خبرها</button></div>
+ <div class="notice">تحلیل اثر خبر در این نسخه با قواعد شفاف کلیدواژه‌ای انجام می‌شود، نه با مدل هوش مصنوعی متصل به اینترنت. اثرها سناریویی و احتمالی‌اند؛ منبع و زمان انتشار را بررسی کنید.</div>
+ <div id="newsStatus" class="status">خبرها هنوز واکشی نشده‌اند.</div>
+ <div id="news" class="orders"><div class="empty">برای دریافت آخرین تیترها دکمه دریافت خبرها را بزنید.</div></div>
+ <div class="subhead"><h3>تقویم اقتصادی ساختاریافته</h3><button id="calendarRefresh" class="secondary">دریافت تقویم هفته</button></div>
+ <div class="notice">منبع تقویم: فید عمومی Forex Factory (در صورت دسترسی). ساعت‌ها به وقت تهران تبدیل می‌شوند. رویدادهای بدون زمان معتبر یا داده منتشرشده، حدس زده نمی‌شوند.</div>
+ <div id="calendarStatus" class="status">تقویم هنوز دریافت نشده است.</div>
+ <div class="tablewrap"><table><thead><tr><th>زمان تهران</th><th>کشور</th><th>رویداد</th><th>اهمیت</th><th>قبلی</th><th>پیش‌بینی</th><th>واقعی</th></tr></thead><tbody id="calendarRows"><tr><td colspan="7">برای دریافت تقویم، دکمه را بزنید.</td></tr></tbody></table></div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><div><h2>کارنامه معاملات و امتیازدهی تاریخی</h2><p>نتایج را پس از بسته‌شدن هر معامله ثبت کن؛ آمار از معاملات ثبت‌شده همین مرورگر محاسبه می‌شود.</p></div></div>
+ <div id="performance" class="stats perfstats"><article><small>تعداد معاملات بسته</small><strong id="perfCount">0</strong></article><article><small>درصد برد</small><strong id="perfWin">—</strong></article><article><small>سود/زیان ثبت‌شده</small><strong id="perfPnl">0</strong></article><article><small>میانگین R</small><strong id="perfR">—</strong></article></div>
+ <div id="performanceBreakdown" class="orders"><div class="empty">پس از ثبت نتایج معاملات، کارنامه اینجا نمایش داده می‌شود.</div></div>
+</section>
+<section class="panel">
+ <h2>قوانین تحلیلگر</h2>
+ <ul class="rules"><li>تایم‌فریم‌ها: 15m، 1h، 4h و 1d؛ در MVP داده کندلی 1h و 4h برای BTC/ETH از Binance عمومی واکشی می‌شود.</li><li>حداکثر یک موقعیت هم‌زمان در شروع؛ ریسک پایه 0.5٪ و سقف هر معامله 1٪.</li><li>مجموع ریسک باز حداکثر 2٪ موجودی مرجع.</li><li>اهرم 1؛ سفارش‌ها فقط پیشنهاد هستند و باید دستی در LBank ثبت شوند.</li><li>اگر داده ناقص، کهنه یا نامعتبر باشد، نتیجه WAIT است.</li></ul>
+</section>
+</main>
+<footer>نسخه آزمایشی محلی • تصمیم نهایی و ثبت سفارش با کاربر است.</footer>
+<script src="app.js"></script>
+</body></html>
